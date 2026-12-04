@@ -1,0 +1,17 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ALLOWED_ORIGINS_RAW: ${ALLOWED_ORIGINS_RAW:-http://localhost:8080}
+    restart: unless-stopped
+  frontend:
+    build:
+      context: .
+      dockerfile: public/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

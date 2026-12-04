@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillTaWatt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Playpen+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="index.html"><img class="brand-mark" src="images/mascot-elec.png" alt="" /><span class="brand-name">BillTaWatt</span></a>
+        <nav>
+          <a href="index.html">ภาพรวม</a>
+          <a href="index.html#bill">บิลค่าไฟ</a>
+          <a href="index.html#appliances">เครื่องใช้ไฟฟ้า</a>
+          <a href="index.html#advice">คำแนะนำ</a>
+          <a class="active" href="dashboard.html">Dashboard ไฟฟ้า</a>
+        </nav>
+        <button class="profile" aria-label="โปรไฟล์ผู้ใช้">ก</button>
+      </header>
+
+      <main>
+        <!-- Hero -->
+        <div class="dash-hero">
+          <div class="enter-rise">
+            <!-- <span class="sketch-tag border-gray-400">📊 ELECTRICITY DASHBOARD · พ.ย. 2569</span> -->
+            <h1 class="pt-2">
+              การใช้ไฟฟ้า<br />
+              <span class="hand-underline hand-accent pb-2">
+                แบบละเอียด
+                <svg viewBox="0 0 220 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M4 9C55 3 145 3 216 9" stroke="#d5f654" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M6 10C60 5 148 5 214 10" stroke="#0c5848" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <!-- <span class="hand-accent">every hour</span> -->
+            </h1>
+          </div>
+
+          <div class="hero-meter enter-rise enter-delay-1 w-[310px]">
+            <span>สถานะรอบบิลนี้</span>
+            <strong id="dashUsageState">ควบคุมได้ดี</strong>
+            <div class="meter"><i id="dashMeterFill" class="w-[68%]"></i></div>
+            <small id="dashUsageCaption">ใช้ไป 68% ของเป้าหมาย</small>
+          </div>
+        </div>
+
+        <!-- Bento Summary Cards -->
+        <div class="summary-row">
+          <div class="sum-card border-[1.5px] border-grey-200 bg-white text-black">
+            <div class="label ">01 · การใช้ไฟฟ้ารวม (เดือนนี้)</div>
+            <div class="value" id="dashTotalKwh">356 kWh</div>
+            <div class="sub" id="dashTotalKwhSub">↑ 4.2% จากเดือนก่อน</div>
+          </div>
+          <div class="sum-card border-[1.5px] border-grey-200 bg-white text-black">
+            <div class="label">02 · ค่าไฟประมาณการ</div>
+            <div class="value" id="dashTotalCost">฿ 1,842</div>
+            <div class="sub">รวม Ft และ VAT</div>
+          </div>
+          <div class="sum-card border-[1.5px] border-grey-200 bg-white text-black">
+            <div class="label">03 · ค่าเฉลี่ยต่อวัน</div>
+            <div class="value" id="dashDailyKwh">11.9 kWh</div>
+            <div class="sub" id="dashDailyCostSub">เฉลี่ย ฿ 61 / วัน</div>
+          </div>
+          <div class="sum-card border-[1.5px] border-grey-200 bg-white text-black">
+            <div class="label">04 · ชั่วโมงพีควันนี้</div>
+            <div class="value" id="dashPeakHour">19:00</div>
+            <div class="sub" id="dashPeakSub">ใช้ไฟสูงสุด · 2.3 kWh</div>
+          </div>
+        </div>
+
+        <!-- Timeline Bento Panel -->
+        <div class="timeline-panel">
+          <div class="tab-row">
+            <div class="tab-group" role="tablist" aria-label="ช่วงเวลาการใช้ไฟ">
+              <button class="tab-btn active" data-tab="day">รายวัน</button>
+              <button class="tab-btn" data-tab="week">รายสัปดาห์</button>
+              <button class="tab-btn" data-tab="month">รายเดือน</button>
+              <button class="tab-btn" data-tab="year">รายปี</button>
+            </div>
+            <span class="hand-note">✏️ คลิกสลับมุมมองเวลา หรือเลื่อนดูงวดก่อนหน้า</span>
+          </div>
+
+          <div class="chart-area">
+            <div class="chart-title">
+              <h2 id="chartHeading">การใช้ไฟรายชั่วโมง — วันนี้</h2>
+              <div class="chart-nav">
+                <button class="nav-btn" id="prevPeriod" aria-label="งวดก่อนหน้า">‹</button>
+                <span class="period-label" id="periodLabel">13 พ.ย. 2569</span>
+                <button class="nav-btn" id="nextPeriod" aria-label="งวดถัดไป">›</button>
+              </div>
+            </div>
+            <div class="bar-chart-wrap" id="mainChart" role="img" aria-label="กราฟแสดงการใช้ไฟฟ้าตามช่วงเวลา"></div>
+          </div>
+
+          <div class="chart-foot">
+            <div class="legend">
+              <div class="legend-item"><div class="legend-dot bg-green"></div><span>ปกติ</span></div>
+              <div class="legend-item"><div class="legend-dot bg-lime"></div><span>ปัจจุบัน / เน้น</span></div>
+              <div class="legend-item"><div class="legend-dot bg-orange"></div><span>สูงผิดปกติ</span></div>
+            </div>
+            <span id="chartTotal" class="font-mono text-[13px] font-semibold text-green"></span>
+          </div>
+        </div>
+
+        <!-- Heatmap Bento Panel -->
+        <div class="heatmap-panel" id="heatmapSection">
+          <div class="mb-5 flex items-center justify-between">
+            <div>
+              <p class="eyebrow mb-1">USAGE HEATMAP</p>
+              <h2 class="m-0 text-[19px]">แผนที่ความร้อนการใช้ไฟ — 7 วันล่าสุด</h2>
+            </div>
+            <span class="chip">kWh / ชั่วโมง</span>
+          </div>
+          <div class="heatmap-chart" id="heatmapGrid" role="img" aria-label="แผนที่ความร้อนการใช้ไฟรายชั่วโมงย้อนหลัง 7 วัน"></div>
+          <div class="heatmap-legend" aria-label="ระดับการใช้ไฟ">
+            <span>น้อย</span>
+            <span class="heatmap-legend__scale" aria-hidden="true"></span>
+            <span>มาก</span>
+          </div>
+        </div>
+
+        <!-- Bottom Row Bento -->
+        <div class="dash-bottom">
+          <div class="compare-panel bg-amber-50 border-amber-200">
+            <p class="eyebrow mb-1">PERIOD COMPARISON</p>
+            <h2 id="compareHeading">เปรียบเทียบการใช้ไฟ</h2>
+            <div id="compareRows" class="compare-chart" role="img" aria-label="กราฟเปรียบเทียบการใช้ไฟตามช่วงเวลา"></div>
+          </div>
+          <div class="stats-detail bg-amber-50 border-amber-200">
+            <p class="eyebrow mb-1">ANALYTICS · โน้ตสถิติ</p>
+            <h2>สถิติโดยละเอียด</h2>
+            <div id="statsItems"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script type="module" src="src/pages/dashboard.js"></script>
+  </body>
+</html>

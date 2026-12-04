@@ -1,0 +1,16 @@
+{
+  "name": "billtawatt-ai",
+  "private": true,
+  "scripts": {
+    "dev": "vite --config vite.config.mjs public --host 127.0.0.1 --port 8000",
+    "build": "vite build --config vite.config.mjs public"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0"
+  }
+}

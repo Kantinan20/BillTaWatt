@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillTaWatt AI — เข้าใจค่าไฟ ใช้ไฟคุ้มกว่า</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Playpen+Sans+Thai:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="#"
+          ><img class="brand-mark" src="images/mascot-elec.png" alt="" /><span
+            class="brand-name"
+            >BillTaWatt</span
+          ></a
+        >
+        <nav>
+          <a class="active" href="#dashboard">ภาพรวม</a>
+          <a href="#bill">บิลค่าไฟ</a>
+          <a href="#appliances">เครื่องใช้ไฟฟ้า</a>
+          <a href="#advice">คำแนะนำ</a>
+          <a href="dashboard.html">Dashboard ไฟฟ้า</a>
+        </nav>
+        <button class="profile" aria-label="โปรไฟล์ผู้ใช้">ต้อง</button>
+      </header>
+
+      <main>
+        <!-- Editorial Centered Hero (Hand-drawn + Multi-font + Dual Pill CTA) -->
+        <section class="hero" id="dashboard">
+          <!-- Subtle hand-drawn margin doodles -->
+          <svg
+            class="hero-doodle-left"
+            width="64"
+            height="64"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M36 8L18 33H32L26 56L46 29H32L36 8Z"
+              stroke="#0c5848"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12 18C9 15 9 11 12 9"
+              stroke="#ff8c42"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M51 45C54 48 54 52 51 54"
+              stroke="#f2a6cb"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <svg
+            class="hero-doodle-right"
+            width="76"
+            height="58"
+            viewBox="0 0 76 58"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 14C28 6 54 12 62 34"
+              stroke="#16191d"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-dasharray="4 5"
+            />
+            <path
+              d="M55 29L63 36L67 25"
+              stroke="#16191d"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <!-- <div class="hero-kicker enter-rise">
+            <span class="sketch-tag">⚡ รอบบิล พฤศจิกายน 2569</span>
+          </div> -->
+
+          <h1 class="enter-rise enter-delay-1">
+            เข้าใจค่าไฟบ้านคุณ<br />
+            ให้ <span class="hand-accent" lang="en">smart</span> และ
+            <span class="hand-underline">
+              คุ้มกว่าเดิม
+              <svg
+                viewBox="0 0 220 14"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 10C48 3 136 2 217 9"
+                  stroke="#d5f654"
+                  stroke-width="7"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M6 11C56 5 144 4 214 10"
+                  stroke="#0c5848"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+          </h1>
+
+          <p class="hero-sub enter-rise enter-delay-2">
+            AI ช่วยแยกสัดส่วนการใช้ไฟของเครื่องใช้ไฟฟ้า อ่านบิลอัตโนมัติ
+            และสรุปจุดที่ลดค่าไฟได้จริงในมุมมองแบบการ์ดที่ดูง่ายในพริบตา
+          </p>
+
+          <div class="btn-row enter-rise enter-delay-2">
+            <a class="bg-blue-400 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded-full shadow-md" href="#bill"
+              >อัปโหลดบิลให้ AI อ่าน</a
+            >
+            <a class="bg-white hover:bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-full shadow-md" href="dashboard.html"
+              >ดู Dashboard ไฟฟ้า</a
+            >
+          </div>
+        </section>
+
+        <!-- Bento Row 4: Smart Bill Entry (Paypers.ai style receipt scan) -->
+        <section class="bill-section border-3 border-gray-300 shadow-lg" id="bill">
+          <div class="bill-copy">
+            <svg
+              class="bill-sketch"
+              viewBox="0 0 84 98"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 10C10 7 12 5 15 5H69C72 5 74 7 74 10V89L64 83L54 89L42 83L30 89L20 83L10 89V10Z"
+                fill="#FFFDF5"
+                stroke="#16191D"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M22 25H54"
+                stroke="#16191D"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M22 37H62"
+                stroke="#0C5848"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M22 49H46"
+                stroke="#16191D"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-dasharray="4 4"
+              />
+              <rect
+                x="22"
+                y="60"
+                width="40"
+                height="14"
+                rx="4"
+                fill="#D5F654"
+                stroke="#16191D"
+                stroke-width="1.8"
+              />
+              <path
+                d="M46 19L42 26H48L44 33"
+                stroke="#FF8C42"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div>
+              <p class="eyebrow">SMART BILL ENTRY · OCR READY</p>
+              <h2>อัปโหลดบิล ให้ AI อ่านแทนคุณ</h2>
+              <p>
+                รองรับรูปภาพและ PDF ของบิลการไฟฟ้า ระบบจะดึงเลขผู้ใช้ไฟ รอบบิล
+                หน่วยไฟ และยอดชำระ แล้วให้คุณตรวจทานก่อนบันทึก
+              </p>
+            </div>
+          </div>
+
+          <label class="upload" for="billUpload">
+            <input id="billUpload" type="file" accept="image/*,.pdf" />
+            <span class="upload-icon">↑</span>
+            <b>อัปโหลดบิลค่าไฟ</b>
+            <small>JPG, PNG หรือ PDF · สูงสุด 10 MB</small>
+          </label>
+        </section>
+
+        <!-- <section class="status-bento" aria-label="สถานะรอบบิล">
+          <div class="hero-meter">
+            <div class="hero-meter-text">
+              <span>สถานะการใช้ไฟเดือนนี้</span>
+              <strong id="usageState">ควบคุมได้ดี</strong>
+            </div>
+            <div class="hero-meter-bar">
+              <div class="meter"><i id="meterFill"></i></div>
+              <small id="usageCaption">ใช้ไป 68% ของเป้าหมายเดือนนี้</small>
+            </div>
+          </div>
+          
+          <div class="bento-note-card">
+            <span class="text-[22px]">✏️</span>
+            <p>จดจำลองจากเครื่องใช้ไฟฟ้าในบ้าน กด <strong>แก้ไขข้อมูล</strong> เพื่อปรับตามจริงได้ทันที</p>
+          </div>
+        </section> -->
+
+        <!-- 4-Compartment Bento KPI Row -->
+        <section class="mt-6 grid grid-cols-1 gap-4 min-[521px]:grid-cols-2 min-[1001px]:grid-cols-4" aria-label="สรุปค่าไฟ">
+          <article class="flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#f3d2e1] bg-card-blush px-6 py-[22px] shadow-card transition-all duration-[180ms] ease-brand hover:-translate-y-0.5 hover:border-pink-400">
+            <span class="block text-[13px] font-medium text-ink">01 · ค่าไฟประมาณการ</span>
+            <strong id="totalCost" class="my-3 block font-mono text-[30px] font-medium leading-[1.1] tracking-[-.04em] text-black">฿ 1,842</strong>
+            <small class="up block text-[13px] font-medium">↑ 4.2% จากเดือนก่อน</small>
+          </article>
+          <article class="flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#f3d2e1] bg-card-blush px-6 py-[22px] shadow-card transition-all duration-[180ms] ease-brand hover:-translate-y-0.5 hover:border-line-strong">
+            <span class="block text-[13px] font-medium text-muted">02 · การใช้ไฟฟ้า</span>
+            <strong id="totalKwh" class="my-3 block font-mono text-[30px] font-medium leading-[1.1] tracking-[-.04em] text-ink">356 <b class="font-mono text-sm font-medium">kWh</b></strong>
+            <small class="block text-[13px] font-medium text-muted">เฉลี่ย 11.9 kWh / วัน</small>
+          </article>
+          <article class="flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#f3d2e1] bg-card-blush px-6 py-[22px] shadow-card transition-all duration-[180ms] ease-brand hover:-translate-y-0.5 hover:border-line-strong">
+            <span class="block text-[13px] font-medium text-muted">03 · คาดว่าจะประหยัดได้</span>
+            <strong id="saving" class="my-3 block font-mono text-[30px] font-medium leading-[1.1] tracking-[-.04em] text-ink">฿ 286</strong>
+            <small class="good block text-[13px] font-medium">หากทำตามคำแนะนำ AI</small>
+          </article>
+          <article class="flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#f3d2e1] bg-card-blush px-6 py-[22px] shadow-card transition-all duration-[180ms] ease-brand hover:-translate-y-0.5 hover:border-line-strong">
+            <span class="block text-[13px] font-medium text-muted">04 · ค่าไฟต่อหน่วย</span>
+            <strong id="unitRate" class="my-3 block font-mono text-[30px] font-medium leading-[1.1] tracking-[-.04em] text-ink">฿ 5.17</strong>
+            <small class="block text-[13px] font-medium text-muted">รวมค่า Ft และ VAT โดยประมาณ</small>
+          </article>
+        </section>
+
+        <!-- Bento Row 2: Disaggregation + 6-Month Trend -->
+        <section class="page-grid two-col">
+          <article class="panel breakdown" id="appliances">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">AI DISAGGREGATION</p>
+                <h2>ไฟถูกใช้กับอะไรบ้าง?</h2>
+              </div>
+              <button class="text-btn" id="openAppliance">แก้ไขข้อมูล →</button>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut" id="donut">
+                <div class="donut-chart" id="donutChart" role="img" aria-label="สัดส่วนการใช้ไฟฟ้าของเครื่องใช้ไฟฟ้า"></div>
+                <div class="donut-center"><div><strong id="donutKwh">356</strong><span>kWh</span></div></div>
+              </div>
+              <ul id="breakdownList" class="breakdown-list"></ul>
+            </div>
+            <p class="note">
+              * สัดส่วนคำนวณจากข้อมูลเครื่องใช้ไฟฟ้าและรูปแบบการใช้ของคุณ
+            </p>
+          </article>
+
+          <article class="panel panel--sage trend bg-white">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">USAGE TREND</p>
+                <h2>พลังงาน 6 เดือนล่าสุด</h2>
+              </div>
+              <span class="chip">kWh / เดือน</span>
+            </div>
+            <div
+              class="chart"
+              id="chart"
+              aria-label="กราฟการใช้ไฟ 6 เดือน"
+            ></div>
+            <div class="months">
+              <span>มิ.ย.</span><span>ก.ค.</span><span>ส.ค.</span
+              ><span>ก.ย.</span><span>ต.ค.</span><span>พ.ย.</span>
+            </div>
+            <div class="trend-foot">
+              <span>เดือนนี้สูงสุดช่วง <b>19:00–22:00 น.</b></span>
+              <span class="warn-dot">● Peak Hours</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bento Row 3: AI Insight Dark Bento + Quick Wins Cream Notebook -->
+        <section class="page-grid advice-grid-full" id="advice">
+          <article class="ai-card bg-green-800 text-white">
+            <div class="ai-icon">✦</div>
+            <div>
+              <p class="eyebrow">AI INSIGHT</p>
+              <h2>แอร์คือจุดที่ลดได้มากที่สุด</h2>
+              <p>
+                แอร์ใช้ไฟ <b id="acPercent">43%</b> ของทั้งบ้าน หากปรับจาก 24°C
+                เป็น 26°C และตั้งเวลาเปิด 22:00–06:00 น. คุณอาจลดได้
+                <b id="acSave">฿ 198/เดือน</b>
+              </p>
+            </div>
+            <button class="bg-white text-green-800 hover:bg-gray-100 shadow-md border-amber-50" id="applyAdvice">ใช้แผนนี้</button>          
+          </article>
+
+          <!-- <article class="panel quick-tips">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">QUICK WINS · โน้ตช่วยประหยัด</p>
+                <h2>สิ่งที่ทำได้วันนี้</h2>
+              </div>
+              <span class="leaf">📝</span>
+            </div>
+            <ul>
+              <li><span>01</span><p>ตั้งแอร์ที่ <b>26°C</b> พร้อมโหมด Sleep</p></li>
+              <li><span>02</span><p>เลี่ยงใช้เครื่องทำน้ำอุ่นช่วง <b>18:00–21:00 น.</b></p></li>
+              <li><span>03</span><p>ถอดปลั๊กอุปกรณ์ที่มีไฟ Standby ก่อนนอน</p></li>
+            </ul>
+          </article> -->
+        </section>
+
+        <section class="ocr-result hidden" id="ocrResult" aria-live="polite">
+          <div class="scan-badge">✓</div>
+          <div>
+            <p class="eyebrow">OCR COMPLETE · ความมั่นใจ 96%</p>
+            <h2>AI อ่านบิลเรียบร้อย — ตรวจสอบก่อนบันทึก</h2>
+          </div>
+          <div class="ocr-fields">
+            <label>รอบบิล<input value="01 ต.ค. – 31 ต.ค. 2569" /></label>
+            <label>หน่วยไฟ<input value="356 kWh" /></label>
+            <label>ยอดชำระ<input value="1,842.65 บาท" /></label>
+          </div>
+          <button id="saveBill">บันทึกบิล</button>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="applianceDialog">
+      <form method="dialog">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">ปรับตามบ้านของคุณ</p>
+            <h2>เครื่องใช้ไฟฟ้า</h2>
+          </div>
+          <button class="close" value="cancel">×</button>
+        </div>
+        <p class="dialog-lead">AI ใช้ข้อมูลนี้ประเมินสัดส่วนค่าไฟและคำแนะนำ</p>
+        <div id="applianceForm" class="appliance-form"></div>
+        <menu>
+          <button value="cancel" class="cancel">ยกเลิก</button>
+          <button id="recalculate" value="default">คำนวณใหม่</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script type="module" src="src/pages/home.js"></script>
+  </body>
+</html>
